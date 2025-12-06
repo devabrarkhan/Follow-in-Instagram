@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Insta Neon Button</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Poppins, sans-serif;
+}
+
+body{
+    background:#050505;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+
+.bubbles{
+    position:absolute;
+    width:100%;
+    height:100%;
+    top:0; left:0;
+    overflow:hidden;
+    z-index:-3;
+}
+.bubbles span{
+    position:absolute;
+    display:block;
+    width:20px; height:20px;
+    background:rgba(255,0,132,0.28);
+    border-radius:50%;
+    animation: bubble 12s infinite ease-in-out;
+    bottom:-150px;
+    filter:blur(3px);
+}
+.bubbles span:nth-child(2){ left:20%; animation-duration:15s; width:22px; height:22px;}
+.bubbles span:nth-child(3){ left:40%; animation-duration:10s; width:26px; height:26px;}
+.bubbles span:nth-child(4){ left:60%; animation-duration:14s; width:18px; height:18px;}
+.bubbles span:nth-child(5){ left:80%; animation-duration:12s; width:30px; height:30px;}
+
+@keyframes bubble{
+    0%{ transform:translateY(0) scale(1); opacity:0; }
+    20%{ opacity:.9; }
+    100%{ transform:translateY(-120vh) scale(1.6); opacity:0; }
+}
+
+.neo-wrapper{
+    position:relative;
+    width:fit-content;
+}
+
+.insta-btn{
+    position:relative;
+    padding:18px 45px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:14px;
+    background:rgba(255,255,255,0.07);
+    border-radius:60px;
+    backdrop-filter:blur(14px);
+    cursor:pointer;
+    border:1px solid rgba(255,255,255,0.15);
+    overflow:hidden;
+    color:#fff;
+    font-size:19px;
+    letter-spacing:1px;
+    transition:0.35s ease;
+    z-index:2;
+}
+
+.instagram-icon{
+    width:32px;
+    height:32px;
+    border-radius:10px;
+    transition:0.45s ease;
+    filter:drop-shadow(0 0 10px rgba(255,0,122,1));
+}
+.insta-btn:hover .instagram-icon{
+    transform:rotate(25deg) scale(1.15);
+}
+
+.neo-wrapper::before,
+.neo-wrapper::after{
+    content:"";
+    position:absolute;
+    top:-3px; left:-3px;
+    right:-3px; bottom:-3px;
+    background:linear-gradient(45deg,#f00,#f0f,#00f,#0ff,#0f0,#ff0,#f00);
+    background-size:500%;
+    border-radius:70px;
+    animation:glow 8s linear infinite;
+    z-index:-1;
+}
+.neo-wrapper::after{
+    filter:blur(18px);
+}
+
+@keyframes glow{
+    0%{ background-position:0% 50%; }
+    50%{ background-position:100% 50%; }
+    100%{ background-position:0% 50%; }
+}
+
+.insta-btn:hover{
+    transform:translateY(-6px) scale(1.04);
+}
+.insta-btn::after{
+    content:"";
+    position:absolute;
+    top:-200%; left:-50%;
+    width:120px; height:500%;
+    background:rgba(255,255,255,0.4);
+    transform:rotate(25deg);
+    filter:blur(10px);
+    transition:0.6s linear;
+    opacity:0;
+}
+.insta-btn:hover::after{
+    left:160%;
+    opacity:1;
+}
+
+.insta-btn:active{
+    transform:scale(0.92);
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="bubbles">
+    <span></span><span></span><span></span><span></span><span></span>
+</div>
+
+<div class="neo-wrapper">
+<button id="instaBtn" class="insta-btn">
+    <img class="instagram-icon" src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png">
+    <span>Follow On Instagram</span>
+</button>
+</div>
+
+<script>
+/* Replace That Link to Your Instagram Profile Link*/
+document.getElementById("instaBtn").onclick = () =>
+    window.open("https://www.instagram.com/instaforgex", "_blank");
+</script>
+
+</body>
+</html>
